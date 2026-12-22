@@ -1,6 +1,6 @@
 // Guarda o app no celular para abrir sem internet. Os registros ficam com o Firebase, não aqui.
-const VERSAO = 'manutencao-1f3a9346cb';
-const ARQUIVOS = ["./","firebase-config.js","manifest.webmanifest","icon-192.png","assets/index-CycMX-hS.js","assets/browser-BkkkfK2h.js","assets/exceljs.min-CFBEPRBV.js","assets/html2canvas-0ekTaWYf.js","assets/index.es-Kys_8dng.js","assets/jspdf.es.min-CT6vZaaE.js","assets/jspdf.plugin.autotable-BtKSFWL8.js","assets/purify.es-BKhw-OoW.js","assets/index-CYJ5E4gI.css"];
+const VERSAO = 'manutencao-1172f27d00';
+const ARQUIVOS = ["./","firebase-config.js","manifest.webmanifest","icon-192.png","assets/index-C8AWJGU3.js","assets/browser-BkkkfK2h.js","assets/exceljs.min-SLoTuae0.js","assets/html2canvas-BPvT-RJq.js","assets/index.es-CAlDTBGU.js","assets/jspdf.es.min-CzAsSGhg.js","assets/jspdf.plugin.autotable-BtKSFWL8.js","assets/purify.es-BKhw-OoW.js","assets/index-CYJ5E4gI.css"];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('manutencao-') && k !== VERSAO).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
